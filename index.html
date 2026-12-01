@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#070b18" />
+  <title>Rick Space</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="game-shell">
+    <header class="game-header">
+      <div class="title-group">
+        <p class="eyebrow">MISSÃO DE SOBREVIVÊNCIA</p>
+        <h1 class="game-name">Rick <span>Space</span></h1>
+      </div>
+      <div class="header-actions">
+        <div class="scoreboard" aria-label="Placar">
+          <div class="score-card">
+            <span class="score-label">Pontuação</span>
+            <strong id="scoreValue">0</strong>
+          </div>
+          <div class="score-card record-card">
+            <span class="score-label">Recorde</span>
+            <strong id="bestValue">0</strong>
+          </div>
+          <div class="score-card lives-card" id="livesCard" aria-label="3 vidas">
+            <span class="score-label">Vidas</span>
+            <div class="life-icons" aria-hidden="true">
+              <span class="life-heart">♥</span>
+              <span class="life-heart">♥</span>
+              <span class="life-heart">♥</span>
+            </div>
+          </div>
+          <div class="score-card phase-card">
+            <span class="score-label">Fase</span>
+            <strong id="levelValue">1</strong>
+            <span class="phase-progress" id="phaseProgress">0/10</span>
+          </div>
+        </div>
+        <button class="sound-toggle" id="soundButton" type="button" aria-label="Silenciar som"
+          aria-pressed="false" title="Silenciar som">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 9v6h4l5 4V5L7 9H3z"></path>
+            <path class="sound-wave" d="M16 9a4 4 0 0 1 0 6"></path>
+            <path class="sound-wave" d="M18.5 6.5a8 8 0 0 1 0 11"></path>
+            <path class="mute-slash" d="m16 9 5 6m0-6-5 6"></path>
+          </svg>
+        </button>
+        <button class="pause-toggle" id="pauseButton" type="button" aria-label="Pausar"
+          title="Pausar (P ou Esc)" disabled>
+          <span id="pauseIcon" aria-hidden="true">⏸</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="game-board" aria-label="Campo de jogo">
+      <canvas id="gameCanvas" width="960" height="680" tabindex="0"
+        aria-label="Jogo espacial em canvas. Desvie de meteoros, mova-se com as setas ou A e D, e atire com Espaço, seta para cima ou W.">
+        Seu navegador não oferece suporte ao elemento canvas.
+      </canvas>
+
+      <div class="phase-toast" id="phaseToast" role="status" aria-live="polite" hidden>
+        FASE CONCLUÍDA! Próximo nível...
+      </div>
+
+      <div class="game-overlay" id="gameOverlay" role="dialog" aria-modal="true"
+        aria-labelledby="overlayTitle" aria-describedby="overlayMessage">
+        <div class="overlay-card">
+          <div class="orbit-icon" aria-hidden="true">
+            <span class="orbit-ring"></span>
+            <span class="orbit-ship">✦</span>
+          </div>
+          <p class="eyebrow">PILOTO, PREPARE-SE</p>
+          <h2 id="overlayTitle">Pronto para decolar?</h2>
+          <p id="overlayMessage">Desvie dos meteoros ou destrua-os. Sobreviva o máximo que puder.</p>
+          <button class="play-button" id="playButton" type="button">Iniciar jogo</button>
+          <p class="overlay-hint">Mover: ← → ou A / D &nbsp;·&nbsp; Atirar: Espaço, ↑ ou W</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="game-footer">
+      <span class="status-dot" aria-hidden="true"></span>
+      <p>Destrua meteoros para marcar pontos; não deixe nenhum escapar.</p>
+      <span class="footer-tag">SISTEMA ONLINE</span>
+    </footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
